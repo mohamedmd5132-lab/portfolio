@@ -62,11 +62,11 @@
         <a class="pill ghost" href="https://www.instagram.com/mohammed_._reda/" target="_blank" rel="noopener"><span class="roll"><span data-t="Follow on Instagram ↗">Follow on Instagram ↗</span></span></a>
       </div>
       <div class="rl-side"><div class="rl-row" role="list">
-      <a class="rl" role="listitem" href="https://www.instagram.com/mohammed_._reda/" target="_blank" rel="noopener" aria-label="Reel 01, Human First. Opens Instagram">
+      <a class="rl" role="listitem" href="https://www.instagram.com/mohammed_._reda/reel/DhgGJGLBxeC/" target="_blank" rel="noopener" aria-label="Reel 01, Human First. Opens Instagram">
         <span class="rl-m"><img src="reel-01-human-first.jpg" alt="" width="720" height="1280" loading="lazy"><video muted loop playsinline preload="none" data-src="reel-01-human-first.mp4" aria-hidden="true" tabindex="-1"></video><svg class="rl-i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm3 6.2v7.6a.6.6 0 0 0 .92.5l5.9-3.8a.6.6 0 0 0 0-1L10.92 7.7a.6.6 0 0 0-.92.5z"/></svg><span class="tag">Watch on Instagram ↗</span></span>
         <span class="rl-c"><i>01</i>Human First</span>
       </a>
-      <a class="rl" role="listitem" href="https://www.instagram.com/mohammed_._reda/" target="_blank" rel="noopener" aria-label="Reel 06, In Danger. Opens Instagram">
+      <a class="rl" role="listitem" href="https://www.instagram.com/mohammed_._reda/reel/DhlCFMOhpe5/" target="_blank" rel="noopener" aria-label="Reel 06, In Danger. Opens Instagram">
         <span class="rl-m"><img src="reel-06-in-danger.jpg" alt="" width="720" height="1280" loading="lazy"><video muted loop playsinline preload="none" data-src="reel-06-in-danger.mp4" aria-hidden="true" tabindex="-1"></video><svg class="rl-i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm3 6.2v7.6a.6.6 0 0 0 .92.5l5.9-3.8a.6.6 0 0 0 0-1L10.92 7.7a.6.6 0 0 0-.92.5z"/></svg><span class="tag">Watch on Instagram ↗</span></span>
         <span class="rl-c"><i>06</i>In Danger</span>
       </a>
@@ -84,8 +84,8 @@
 
 <div style="padding:0 var(--pad);margin-top:clamp(110px,12vw,190px)"><div class="eyebrow"><span class="n">(02)</span><span>In numbers</span><span class="sm">Behance · 2026</span></div></div>
 <section class="stats" aria-label="In numbers">
-  <div class="st"><sup>Views</sup><b data-count="22.2" data-dec="1" data-suf="K">22.2K</b><p class="sm">On Behance, across<br>product CGI and campaigns</p></div>
-  <div class="st"><sup>Likes</sup><b data-count="2.2" data-dec="1" data-suf="K">2.2K</b><p class="sm">Appreciations from<br>the design community</p></div>
+  <div class="st"><sup>Views</sup><b data-count="25.5" data-dec="1" data-suf="K">25.5K</b><p class="sm">On Behance, across<br>product CGI and campaigns</p></div>
+  <div class="st"><sup>Likes</sup><b data-count="2.7" data-dec="1" data-suf="K">2.7K</b><p class="sm">Appreciations from<br>the design community</p></div>
   <div class="st"><sup>Years</sup><b data-count="6" data-suf="+">6+</b><p class="sm">Building product<br>visuals in 3D</p></div>
   <div class="st"><sup>Brands</sup><b data-count="3" data-pad="2">03</b><p class="sm">Long-term clients:<br>Laverne, Aromatic, OUDEN</p></div>
 </section>
@@ -323,8 +323,8 @@ addEventListener('scroll', () => { let c = -1; ds.forEach((s, i) => { if (s.getB
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
 
-/* Reels: lazy preview loops. Pointer devices play on hover or keyboard focus; touch devices play the card most in view.
-   Nothing plays off-screen, and nothing plays at all under prefers-reduced-motion (the poster stays). */
+/* Reels: lazy preview loops. Pointer devices play on hover or keyboard focus (user-initiated, so it also runs under
+   prefers-reduced-motion); touch devices play the card most in view, except under prefers-reduced-motion. Nothing plays off-screen. */
 (() => {
   const cards = [...document.querySelectorAll('.rl')];
   if (!cards.length) return;
@@ -337,13 +337,12 @@ addEventListener('scroll', () => { let c = -1; ds.forEach((s, i) => { if (s.getB
     pv.addEventListener('click', () => step(-1)); nx.addEventListener('click', () => step(1));
     row.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
   }
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const play = (c) => { const v = c.querySelector('video'); if (!v.src) v.src = v.dataset.src; const p = v.play(); if (p && p.then) p.then(() => c.classList.add('on')).catch(() => {}); };
   const stop = (c) => { const v = c.querySelector('video'); if (!v.src) return; v.pause(); c.classList.remove('on'); try { v.currentTime = 0; } catch (e) {} };
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     cards.forEach((c) => { c.addEventListener('mouseenter', () => play(c)); c.addEventListener('mouseleave', () => stop(c)); c.addEventListener('focus', () => play(c)); c.addEventListener('blur', () => stop(c)); });
     if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) stop(e.target); })); cards.forEach((c) => io.observe(c)); }
-  } else if ('IntersectionObserver' in window) {
+  } else if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const vis = new Map();
     const io = new IntersectionObserver((es) => { es.forEach((e) => vis.set(e.target, e.intersectionRatio)); let best = null, br = .6; cards.forEach((c) => { const r = vis.get(c) || 0; if (r >= br) { br = r; best = c; } }); cards.forEach((c) => (c === best ? play(c) : stop(c))); }, { threshold: [0, .3, .6, .9] });
     cards.forEach((c) => io.observe(c));
